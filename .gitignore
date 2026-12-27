@@ -1,0 +1,9 @@
+# IntelliJ IDEA configuration
+.idea/
+
+# Temporary files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
