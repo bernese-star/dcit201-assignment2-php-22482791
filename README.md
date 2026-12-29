@@ -101,6 +101,11 @@ Samsung Galaxy (SP-001) - GHS 3000.00 | Warranty: 12 months | Storage: 128GB
 Applying 10% discount to smartphone:
 Samsung Galaxy (SP-001) - GHS 2700.00 | Warranty: 12 months | Storage: 128GB
 
+[//]: # (How to Run)
+
+From the project root directory:
+php q2-abstraction/index.php
+
 
  Question 3: Polymorphism
 
@@ -111,7 +116,7 @@ methods that implement a common PaymentMethod interface.
 The supported payment methods are MobileMoney, CardPayment,
 CashPayment and BankTransfer.
 
-How to Run
+[//]: # (How to Run)
 
 From the project root directory:
 
