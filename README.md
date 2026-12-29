@@ -101,3 +101,64 @@ Samsung Galaxy (SP-001) - GHS 3000.00 | Warranty: 12 months | Storage: 128GB
 Applying 10% discount to smartphone:
 Samsung Galaxy (SP-001) - GHS 2700.00 | Warranty: 12 months | Storage: 128GB
 
+
+ Question 3: Polymorphism
+
+Description
+This question demonstrates polymorphism using different payment
+methods that implement a common PaymentMethod interface.
+
+The supported payment methods are MobileMoney, CardPayment,
+CashPayment and BankTransfer.
+
+How to Run
+
+From the project root directory:
+
+php q3-polymorphism/index.php
+
+How checkout() Demonstrates Polymorphism
+
+The checkout() function accepts an object implementing the
+PaymentMethod interface.
+
+Although different payment objects are passed to checkout(),
+the function does not need to check their specific classes.
+
+Each payment class provides its own implementation of
+getName() and getFee().
+
+When checkout() calls these methods, PHP executes the
+implementation belonging to the actual payment object.
+
+This allows the same checkout() function to produce different
+results without changing its code.
+
+[//]: # (Supporting a New Payment Type)
+
+To support a new payment type such as GiftVoucher, I would
+create a new class called GiftVoucher that implements the
+PaymentMethod interface.
+
+The new class would implement getName() and getFee() according
+to the voucher's requirements.
+
+I would also create an object of GiftVoucher and include it
+in the payment methods being tested.
+
+I would not need to modify the PaymentMethod interface or
+the checkout() function because they already support any
+class implementing PaymentMethod.
+
+[//]: # (Program Output)
+
+Testing Payment Methods:
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending in 9876 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: GCB Bank Transfer | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total Fees: GHS 10.50
+
+Testing invalid mobile money number:
+Error: Phone number must contain 10 digits and start with 0.
