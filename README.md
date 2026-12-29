@@ -238,3 +238,9 @@ Markdown saved to: C:\Users\FIXya TECH\Desktop\dcit201-assignment2-php\q4-abstra
 
 Testing abstract class instantiation:
 Error: Cannot instantiate abstract class ReportExporter
+
+[//]: # (AI Tools Usage)
+Yes , I leveraged on AI tools.
+The tool gave me a deeper understanding on OOP concepts
+such as encapsulation, inheritance, polymorphism, and abstraction.
+It also provided guidance on PHP syntax, debugging errors etc.
