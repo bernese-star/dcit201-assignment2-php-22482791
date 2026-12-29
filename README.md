@@ -162,3 +162,79 @@ Total Fees: GHS 10.50
 
 Testing invalid mobile money number:
 Error: Phone number must contain 10 digits and start with 0.
+
+
+Question 4: Abstraction
+
+ Description
+This question demonstrates abstraction by implementing a report
+exporting system that generates student scores in CSV and Markdown
+formats.
+
+How to Run
+
+From the project root directory:
+php q4-abstraction/index.php
+
+[//]: # ( Why export&#40;&#41; Is Final)
+The export() method is declared final because it defines the
+common report-generation process.
+
+Every exporter must follow the same sequence:
+header, rows, and footer.
+
+Declaring export() as final prevents subclasses from overriding
+this process.
+
+[//]: # ( Why formatHeader&#40;&#41; and formatRow&#40;&#41; Are Abstract)
+
+The formatHeader() and formatRow() methods are abstract because
+different exporters require different formatting.
+
+CsvExporter implements these methods using comma-separated values,
+while MarkdownExporter implements them using Markdown table syntax.
+
+This allows each subclass to provide its own formatting while
+following the same export process.
+
+[//]: # (Interface, Abstract Class, and Trait)
+The Exportable interface defines the contract that all exporters
+must follow. It requires export() and getFileExtension().
+
+The ReportExporter abstract class provides shared functionality
+such as the constructor, export() process, and formatFooter().
+It also declares abstract formatting methods that subclasses
+must implement.
+
+The Timestampable trait provides a reusable stamp() method,
+which generates the timestamp message included in the report footer.
+
+[//]: # (Program Output)
+Testing Report Exporters:
+
+CSV Report:
+Student,Course,Score
+Bernice,DCIT 201,85
+Ama,DCIT 201,92
+Kofi,DCIT 201,78
+Total records: 3
+Generated on 2026-12-26
+
+Markdown Report:
+
+[//]: # ( Student Lab Scores)
+
+| Student | Course | Score |
+| --- | --- | --- |
+| Bernice | DCIT 201 | 85 |
+| Ama | DCIT 201 | 92 |
+| Kofi | DCIT 201 | 78 |
+Total records: 3
+Generated on 2026-12-26
+
+Saving Reports:
+CSV saved to: C:\Users\FIXya TECH\Desktop\dcit201-assignment2-php\q4-abstraction/output/student_scores.csv
+Markdown saved to: C:\Users\FIXya TECH\Desktop\dcit201-assignment2-php\q4-abstraction/output/student_scores.md
+
+Testing abstract class instantiation:
+Error: Cannot instantiate abstract class ReportExporter
